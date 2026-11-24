@@ -41,16 +41,7 @@ def get_to_connect():
     connect(host,pas,port)
 
 def connect(host,pas,port):
-    root.clipboard_clear()
-    root.clipboard_append(pas)
-    root.update()
-    subprocess.Popen(["powershell","-NoExit","-Command",f"ssh -o StrictHostKeyChecking=no {host} -p {port}"],creationflags=subprocess.CREATE_NEW_CONSOLE)
-    time.sleep(10)
-    screen_w, screen_h = pyautogui.size()
-    pyautogui.leftClick(screen_w // 2, screen_h // 2)
-    pyautogui.rightClick(screen_w // 2, screen_h // 2)
-    time.sleep(0.1)
-    pyautogui.press('enter')
+    subprocess.Popen(["powershell","-NoExit","-Command",f'plink -ssh {host} -P {port} -pw "{pas}" -no-antispoof'],creationflags=subprocess.CREATE_NEW_CONSOLE)
 
 
 size = 34
