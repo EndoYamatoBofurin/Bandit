@@ -1,0 +1,25 @@
+passwords.txt
+
+# Зависимости
+node_modules/
+venv/
+
+# Сборка
+dist/
+build/
+
+# Переменные окружения и секреты
+.env
+.env.local
+
+# Логи и временные файлы
+*.log
+*.tmp
+
+# Редакторы кода
+.idea/
+.vscode/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
