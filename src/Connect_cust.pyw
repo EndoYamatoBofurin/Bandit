@@ -1,7 +1,7 @@
 # импортируем модуль
 from customtkinter import *
 from CTkScrollableDropdown import CTkScrollableDropdown
-from PIL import Image
+from PIL import Image, ImageTk
 import subprocess
 import pyautogui
 import time
@@ -9,6 +9,26 @@ import time
 global passwords
 passwords = []
 #Добавление новой записи в списке паролей.
+
+#Переопределение метода (Я не знаю как уже менять эту иконку...)
+def custom_set_titlebar_icon(self):
+    # Ваш код установки иконки
+    try:
+        pil_image = Image.open("img/icon.png")
+        tk_icon = ImageTk.PhotoImage(pil_image)
+        self.iconphoto(True, tk_icon)
+        self._icon_ref = tk_icon  # Сохраняем ссылку!
+    except Exception:
+        # Если что-то пошло не так, можно вызвать оригинальный метод
+        # или просто проигнорировать
+        pass
+
+# Подменяем метод в классе CTk (и CTkToplevel, если нужно)
+if sys.platform.startswith("win"):
+    CTk._windows_set_titlebar_icon = custom_set_titlebar_icon
+    # Для дочерних окон тоже можно применить:
+    CTkToplevel._windows_set_titlebar_icon = custom_set_titlebar_icon
+
 def add_and_update(lvl,new_pas,okno):
     with open("docs/passwords.txt", "a",encoding="utf-8") as f:
         f.write(f"\n{lvl}:{new_pas}")
